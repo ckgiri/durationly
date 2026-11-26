@@ -1,0 +1,64 @@
+{
+  "name": "durationly",
+  "version": "1.0.1",
+  "description": "Parse and format human durations: '2h 30m' <-> 9000000. Compound units, ISO 8601, typed strings, i18n. Zero dependencies.",
+  "keywords": [
+    "duration",
+    "ms",
+    "milliseconds",
+    "time",
+    "parse",
+    "format",
+    "humanize",
+    "iso8601",
+    "timeout",
+    "ttl"
+  ],
+  "license": "MIT",
+  "author": "ckgiri",
+  "homepage": "https://github.com/ckgiri/durationly#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/durationly.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/durationly/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
